@@ -7,14 +7,15 @@ import time
 def html_print_board(board_size, colored_regions, solution):
     """Print the board as an HTML table with colored regions and Queens"""
     html = '<html><meta charset="UTF-8"><table>'
+    # opt: build the (r, c) -> color dict once - was a region list scan per cell (O(n^2) -> O(1))
+    cell_colors = {}
+    for region, cells in colored_regions.items():
+        for cell in cells:
+            cell_colors.setdefault(cell, region)
     for r in range(board_size):
         html += "<tr>"
         for c in range(board_size):
-            color = "white"
-            for region, cells in colored_regions.items():
-                if (r, c) in cells:
-                    color = region
-                    break
+            color = cell_colors.get((r, c), "white")
             html += f'<td style="background-color: {color}; font-size: 60px; text-align: center">'
             html += "♛" if solution[r][c] else " "
             html += "</td>"

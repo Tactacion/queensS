@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Overview: solver.py parses the hardcoded board string into colour regions, hands the rules to Z3 as constraints, renders the model Z3 returns as an HTML table and writes it to a temp file that opens in the browser.">
+  <title>Overview: from the board string to the solved board in the browser</title>
+  <desc>Left to right: the board string and colour map go through convert_to_colored_regions and solve_queens_game, which talks to the Z3 library. The regions and the solution then go through html_print_board and open_html_in_browser, which writes a temp HTML file.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#52514e"/>
+    </marker>
+  </defs>
+
+  <!-- background card: solid, so the figure also reads on a dark page -->
+  <rect x="0.5" y="0.5" width="919" height="319" rx="10" fill="#fcfcfb" stroke="#e1e0d9"/>
+
+  <!-- neutral box: the input, two module-level constants in solver.py -->
+  <rect x="20" y="40" width="130" height="64" rx="8" fill="#ffffff" stroke="#c3c2b7" stroke-width="1.25"/>
+  <text x="85" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Board string</text>
+  <text x="85" y="87" text-anchor="middle" font-size="12" fill="#52514e">+ colour map</text>
+
+  <!-- core boxes: the four functions in solver.py -->
+  <rect x="200" y="40" width="220" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="310" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Parse board</text>
+  <text x="310" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">convert_to_colored_regions</text>
+
+  <rect x="470" y="40" width="220" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="580" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Encode and solve</text>
+  <text x="580" y="87" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">solve_queens_game</text>
+
+  <rect x="200" y="184" width="220" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="310" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Render table</text>
+  <text x="310" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">html_print_board</text>
+
+  <rect x="470" y="184" width="220" height="64" rx="8" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="580" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Open result</text>
+  <text x="580" y="231" text-anchor="middle" font-size="12" font-family="Menlo, Consolas, monospace" fill="#52514e">open_html_in_browser</text>
+
+  <!-- external box: the Z3 library, imported but not part of the repo -->
+  <rect x="770" y="40" width="130" height="64" rx="8" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="835" y="68" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Z3</text>
+  <text x="835" y="87" text-anchor="middle" font-size="12" fill="#52514e">z3 Python module</text>
+
+  <!-- state box: the one thing the script stores -->
+  <rect x="770" y="184" width="130" height="64" rx="8" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="835" y="212" text-anchor="middle" font-size="14" font-weight="600" fill="#0b0b0b">Temp HTML file</text>
+  <text x="835" y="231" text-anchor="middle" font-size="12" fill="#52514e">opened in browser</text>
+
+  <!-- arrows: every one carries a verb or the thing that moves -->
+  <line x1="150" y1="72" x2="200" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="174" y="62" text-anchor="middle" font-size="12" fill="#52514e">board</text>
+
+  <line x1="420" y1="72" x2="470" y2="72" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="444" y="62" text-anchor="middle" font-size="12" fill="#52514e">regions</text>
+
+  <line x1="690" y1="61" x2="770" y2="61" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="729" y="51" text-anchor="middle" font-size="12" fill="#52514e">constraints</text>
+  <line x1="770" y1="83" x2="690" y2="83" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="731" y="100" text-anchor="middle" font-size="12" fill="#52514e">model</text>
+
+  <line x1="280" y1="104" x2="280" y2="184" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="148" text-anchor="end" font-size="12" fill="#52514e">regions</text>
+
+  <polyline points="580,104 580,144 340,144 340,184" fill="none" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="460" y="134" text-anchor="middle" font-size="12" fill="#52514e">solution</text>
+
+  <line x1="420" y1="216" x2="470" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="444" y="206" text-anchor="middle" font-size="12" fill="#52514e">HTML</text>
+
+  <line x1="690" y1="216" x2="770" y2="216" stroke="#52514e" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="729" y="206" text-anchor="middle" font-size="12" fill="#52514e">writes</text>
+
+  <!-- legend: the box colours repeat -->
+  <rect x="20" y="282" width="14" height="14" rx="3" fill="#eaf3fd" stroke="#2a78d6" stroke-width="1.5"/>
+  <text x="42" y="294" font-size="12" fill="#52514e">function in solver.py</text>
+  <rect x="186" y="282" width="14" height="14" rx="3" fill="#e8f7f1" stroke="#1baf7a" stroke-width="1.5"/>
+  <text x="208" y="294" font-size="12" fill="#52514e">file it writes</text>
+  <rect x="308" y="282" width="14" height="14" rx="3" fill="#fdf0ea" stroke="#eb6834" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="330" y="294" font-size="12" fill="#52514e">external library</text>
+</svg>
